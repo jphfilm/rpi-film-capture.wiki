@@ -1,4 +1,4 @@
-#Raspberry Pi Setup
+##Raspberry Pi (server) Setup
 * Install Raspbian.
   My system is running Raspbian Jessie, but the software should work on other Raspbian flavors.
 * Run `sudo raspi-config` to perform the following
