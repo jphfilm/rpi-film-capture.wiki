@@ -13,14 +13,13 @@ Dual-gauge projectors may save you some time but tend to have finicky film advan
 Within these limits, smaller and simpler is often better.  
 
 ###Projector modifications:
-This will require some creativity, depending upon your setup.  I've now modded 3 different projectors (8mm, super8, 16mm for this project, and though each presented their own challenges, they all worked.
+This will require some creativity, depending upon your setup.  I've now modified 3 different projectors (8mm, super8, 16mm for this project, and though each presented their own challenges, they all worked.
 * Remove or disconnect the existing motor, lamp, and lens.
 * Remove the shutter wheel: Most projectors have a 3-bladed shutter which blocks the light during projection 3 times per frame, so that flicker is imperceptible.  This will be in our way, so it needs to come off.
-* Find a way of attaching a motor to the film advance wheel.  Depending on the projector, you may need to modify the housing a bit to get at this.  I used a section of fuel hose and some small hose clamps, but YMMV.
 * It's likely dirty, so clean and lubricate it well.
+* Find a way of attaching a motor to the film advance wheel.  Depending on the projector, you may need to modify the housing a bit to get at this.  I used a section of fuel hose and some small hose clamps, but YMMV.
 * (Optional but recommended) File open the gate so that the full frame is exposed.  Most projectors hide the edges of the film, and you'll probably want to see it all.  You can crop it in post-production.
-* Whether you've modified it or not, polish the gate:  This is the only place where your precious films will slide against metal, and you don't want a tiny unseen burr putting scratches in them.
-
+* Whether you've modified it or not, polish the gate:  This is the only place where your precious films will slide against metal, and the last thing you want is for a tiny unseen burr to scratch them up.
 * Mount a magnet and a magnetic (reed) switch somewhere to the frame advance mechanism, so that the magnet closes the switch once per revolution, ideally just after the projector has finished advancing the film.
 * Add a _diffuser_, positioned closely to the film on the same side as the light.  I used some scrap diffusion material from an old fluorescent light fixture, trimmed to fit inside an old lens mount.  In my experience, the closer this diffuser is to the film itself, the better it will hide scratches and cracks in old film.
 * Mount your lamp:  I'm no expert on this.  Just position the lamp so it provides bright, even light on your diffuser. My clumsy attempt uses a section of pipe hanging strap.  You can do better.
