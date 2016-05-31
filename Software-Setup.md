@@ -1,11 +1,12 @@
 #Raspberry Pi Setup
 * Install Raspbian.
-  My system is running Raspbian Jessie, but should work on other Raspbian flavors.
-* If your system automatically boots into a window manager, [disable it]
-* Connect and [enable the camera](https://www.raspberrypi.org/documentation/usage/camera/)
-* [Enable ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/)
+  My system is running Raspbian Jessie, but the software should work on other Raspbian flavors.
+* Run `sudo raspi-config` to perform the following
+  * If your system automatically boots into a window manager, [disable it]
+  * [Enable the camera](https://www.raspberrypi.org/documentation/usage/camera/)
+  * [Enable ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/)
+  * Give your pi a fixed IP address or a hostname on the network
 * Install the [python-picamera](https://picamera.readthedocs.io/en/release-1.10/install2.html) library
-* Setup your pi with a fixed IP address or a fixed name
 * Make sure you can login to ssh. Now you can disconnect your keyboard and monitor if you wish.
 * Download the server software to your pi.
 * (After your wiring is in place) run 'sudo python filmcap-test.py' to test your software and wiring setup
