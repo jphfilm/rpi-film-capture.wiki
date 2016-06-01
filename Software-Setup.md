@@ -9,7 +9,9 @@
 * Install the [python-picamera](https://picamera.readthedocs.io/en/release-1.10/install2.html) library
 * Make sure you can login to ssh. Now you can disconnect your keyboard and monitor if you wish.
 * Download the server software to your pi.
-* (After your wiring is in place) run 'sudo python filmcap-test.py' to test your software and wiring setup
+* (After your wiring is in place) run 'sudo filmcap-test.py' to test your software and wiring setup
+* To start the server software, run `sudo filmcap.py` in the folder where you have the software installed 
+* Once your software is reliably running the way you want it, you may want to have it start on boot. (Instructions to be added.)
 
 ##Client Setup
 (This has been tested only on Ubuntu)
@@ -18,4 +20,5 @@
 * Install qt: `apt-get install python-qt4`
 * Install matplotlib: `apt-get install python-matplotlib`
 * Download the client software from here.
-* If necessary, modify the line `server_ip = "raspberrypi.local"` in config.py to point to your pi. 
+* If necessary, modify the line `server_ip = "raspberrypi.local"` in config.py to point to your pi.
+* You may want to install sshfs so that you can easily edit the server python and config files from your client machine.
