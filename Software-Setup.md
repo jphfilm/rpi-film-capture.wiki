@@ -16,5 +16,6 @@
 * Ensure you're running Python 2.7. This code isn't tested on Python 3 as of this writing.
 * Install OpenCV 3 and python bindings using [this link](http://www.pyimagesearch.com/2015/06/22/install-opencv-3-0-and-python-2-7-on-ubuntu/)
 * Install qt: `apt-get install python-qt4`
+* Install matplotlib: `apt-get install python-matplotlib`
 * Download the client software from here.
 * If necessary, modify the line `server_ip = "raspberrypi.local"` in config.py to point to your pi. 
