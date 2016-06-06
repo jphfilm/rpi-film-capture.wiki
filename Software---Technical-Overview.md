@@ -5,14 +5,22 @@ The current version of rpi-film-capture is written in python 2.7
 The GUI was designed in [Qt 4 Designer](https://apps.ubuntu.com/cat/applications/qt4-designer/) and translated to python via the command `pyuic4 fcClientgui.ui>fcClientgui.py`
 
 High-level overview
-This software operates as two python programs:  A server running on a headless raspberry pi, and a client on a more powerful desktop computer.
-The client 
-The server needs to handle several different roles simultaneously, but none of them are particularly processor-intensive:  It listens for commands from the client, operates the stepper motors to drive the projector, adjusts the camera, and takes and streams those images to the client.   It uses multiple threads so as not to block on I/O, and when driving the stepper motor, uses multiple _processes_ so that stepping is handled by a separate core on the pi and is smoother.
+This software operates as two python programs:  A server running on a headless raspberry pi, and a client on a more powerful desktop computer.  Together, they capture image files representing individual film frames, which can later be combined into a single film.
+The *server* needs to handle a lot of different roles simultaneously:  It listens for commands from the client, operates the stepper motors to drive the projector, adjusts the camera, and takes and streams those images to the client.  Fortunately, none of these tasks are particularly processor-intensive and a Pi 2 or 3 can handle them easily.  To help speed things along, we use multiple threads so as not to block on I/O, and when driving the stepper motor, we use multiple _processes_ so that stepping is handled by a separate core on the pi.  (Adding an arduino into the design would probably help.)
+The *client* runs the GUI, sends commands to the server, processes captured images, and displays the resulting image.
+Together, they operate in two 'modes':
+Preview mode allows the user to adjust the camera's field of view and color/exposure settings, and to run the projector forwards/backwards to position it on the proper frame. The user can also save their settings to a file so they don't need to be reloaded every time.  In this mode, the server streams single images to the client as quickly as possible to simulate a 'live' video feed.
+Capture mode lets the user control the parameters behind the actual capture process: Image size, shots per frame, setting the initial exposure, the numbering/location of captured images.
+Capture mode allows the u
 
-Image format & speed concerns
-The whole goal behind this design is capturing frames as fast as possible while sacrificing as little quality as possible; of course, the sweet-spot tradeoff between speed/quality will vary by user (and even from shot to shot on a reel) so the software provides user-adjustable settings within that framework.
-* Streaming images over the network is (in my tests) faster than saving them to USB
-* Blending images
+The motivation behind this design is to maximize capture speed while sacrificing as little quality as possible, while giving the user some control over the tradeoff between speed/quality.
+
+### Streaming
+In my tests, image capture was fairly fast, but saving the images to USB or CF card was much slower.  Any processing on the images slowed down the capture more.  I found that the pi could write images to a network stream faster than I could save them. By streaming the images over a fast network, we can offload processing and keep the actual capture operation as fast as possible.
+
+### Image format
+
+
 
 ### Bracketing and merging photos to capture higher dynamic range
 Film generally supports a much higher dynamic range (difference between the lightest and darkest colors) than is supported by most digital sensors, particularly inexpensive ones like that on the PiCamera; and 8-bit JPEG images are not capable of representing that higher range anyway.  For films with with well, evenly lit shots isn't bothersome; the camera's auto-exposure will often capture an excellent image.  But many home movies are shot in less-than-ideal conditions:  Improperly shots, deep shadows, and glaring sunlight are common.  The PiCamera often loses important detail in these shots.  And even worse, 'washed-out' areas in digital photographs don't just lose detail; they are distracting, more than dark areas. 
