@@ -4,7 +4,7 @@ The current version of rpi-film-capture is written in python 2.7
 
 The GUI was designed in [Qt 4 Designer](https://apps.ubuntu.com/cat/applications/qt4-designer/) and translated to python via the command `pyuic4 fcClientgui.ui>fcClientgui.py`
 
-High-level overview
+###High-level overview
 This software operates as two python programs:  A server running on a headless raspberry pi, and a client on a more powerful desktop computer.  Together, they capture image files representing individual film frames, which can later be combined into a single film.
 The *server* needs to handle a lot of different roles simultaneously:  It listens for commands from the client, operates the stepper motors to drive the projector, adjusts the camera, and takes and streams those images to the client.  Fortunately, none of these tasks are particularly processor-intensive and a Pi 2 or 3 can handle them easily.  To help speed things along, we use multiple threads so as not to block on I/O, and when driving the stepper motor, we use multiple _processes_ so that stepping is handled by a separate core on the pi.  (Adding an arduino into the design would probably help.)
 The *client* runs the GUI, sends commands to the server, processes captured images, and displays the resulting image.
