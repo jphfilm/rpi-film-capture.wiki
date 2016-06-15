@@ -11,13 +11,13 @@ These blended frames don't look bad when watching the film at speed: But they ma
 
 ##Why use an old projector?
 We already knew (from the initial capture to DSLR) that although the films were in poor condition, their sprocket holes were undamaged and would feed well through a projector.  I happened to have a raspberry pi and an old Super 8 projector that was missing a bulb, and I was skeptical of my abilities to create a film gate, advance mechanism, and takeup reel that would work reliably.  
-*If your film's sprocket holes are damaged, this is not an approach you should use!* It will likely damage your film further.  A project like [rpitelecine](http://github/jas8mm/rpitelecine) or [kinograph](www.kinograph.cc) will likely present fewer problems.
+*If your film's sprocket holes are damaged or your film is in extremely poor condition, this is not an approach you should use!* It will likely damage your film further.  A project like [rpitelecine](http://github/jas8mm/rpitelecine) or [kinograph](www.kinograph.cc) will likely present fewer problems.
 
 ##Why the Pi Camera?
-In short, controllability and affordability. The pi camera has had a 5MP resolution that would be more than adequate for capturing 8mm films, and at $25 was worth gambling on.  However, I didn't understand its limitations at the time, and probably about half of my efforts on this project have gone into dealing with two of them: Speed and dynamic range.  Which leads us to the next question:
+The pi camera is very easily controllable, affordable, and well-documented. Its 5( now 8) MP resolution is sufficient more than adequate for capturing 8mm films.  Its biggest drawbacks are speed -due to being connected to the pi, small sensor size, and dynamic range.  Much of this project's design is motivated by an attempt to deal with these limitations.
 
 ##Why blend frames?
- I didn't understand at the time the importance of film's high dynamic range:  There were many films for which no setting could adequately capture both highlights and shadows in a single shot, so for a while captured multiple images of each frame and blended them into a single image using ['enfuse'](http://enblend.sourceforge.net/). This produced excellent results, but it meant that I now needed to capture at least twice as many images write them to an SD card, transfer them from the pi to another computer, and run a shell script on the folder to create a new folder of blended images.  Moreover, writing images to an SD card was painfully slow.
+ When first setting out on this project, I underestimated the importance of film's high dynamic range:  I found many films for which no setting could adequately capture both highlights and shadows in a single shot.  For an early deign, I captured multiple images of each frame and blended them into a single image using ['enfuse'](http://enblend.sourceforge.net/). This produced excellent, consistent results, but it meant that I now needed to capture at least two images per frame to a local usb drive, transfer them from the pi to another computer, and run a shell script on the folder to create a new folder of blended images.  Moreover, writing images to an SD card was painfully slow.
 
 ##Why client-server?
   Writing images to a network stream turns out to be much faster than writing them to an SD card, so I wrote a pair of command-line programs that could capture and save images directly to the computer where I'd be processing them.  This sped things up, but it was cumbersome; it required two entire keyboard/monitor setups to be able to set up a capture and even then, I couldn't easily monitor the results during the capture.
@@ -25,7 +25,7 @@ I also discovered that it was a rare reel of film that I could set up and run st
 So I set about writing a gui in pyQt that would allow me to adjust the camera and capture a reel of film via the a single interface.
 In doing so, I learned that the most recent version of [OpenCV](opencv.org) supports several functions which perform the equivalent of enfuse within python, [merging multiple exposures](http://docs.opencv.org/3.0-beta/modules/photo/doc/hdr_imaging.html) into a single image with higher dynamic range.  This functionality is now built into the rpi-film-capture client so that bracketing and blending exposures happens automatically.
 
-The program is still not without bugs, but I think it's now managing the tradeoff between speed, quality and usability about as well as I see possible.
+The program is still not without bugs, but I think it's now managing the tradeoff between speed, quality and usability about as well as I see possible given the hardware.
 
 Nearly every aspect of this project is something that I've done for the first time:  My first experience using multithreading, first time using sockets, programming for the pi camera, using a stepper motor, building a GUI in Qt.  And also my first github project.  So please be liberal - but gentle - with your feedback.
  
