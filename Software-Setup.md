@@ -22,4 +22,4 @@
 * Download the client software from here.
 * If necessary, modify the line `server_ip = "raspberrypi.local"` in config.py to point to your pi.
 * You may want to install sshfs so that you can easily edit the server python and config files from your client machine.
-* To start the software, run 'python fcServer.py' in the folder where your client software is installed.
+* To start the software, run 'python fcClient.py' in the folder where your client software is installed.
