@@ -10,11 +10,11 @@
 * Make sure you can login to ssh. Now you can disconnect your keyboard and monitor if you wish.
 * Download the server software to your pi.
 * ~~(After your wiring is in place) run 'sudo filmcap-test.py' to test your software and wiring setup.~~ (Test file removed because no longer working with current wiring setup. Hope to replace it soon.)
-* To start the server software, run `sudo fc-server.py` in the folder where you have the software installed 
+* To start the server software, run `sudo python fcserver.py` in the folder where you have the software installed 
 * Once your software is reliably running the way you want it, you may want to have it start on boot. (Instructions to be added.)
 
 ##Client Setup
-(This has been tested only on Ubuntu)
+(I've only tested this on Ubuntu, but other users have reported success in Windows)
 * Ensure you're running Python 2.7. This code isn't tested on Python 3 as of this writing.
 * Install OpenCV 3 and python bindings using [this link](http://www.pyimagesearch.com/2015/06/22/install-opencv-3-0-and-python-2-7-on-ubuntu/)
 * Install qt: `apt-get install python-qt4`
@@ -22,3 +22,4 @@
 * Download the client software from here.
 * If necessary, modify the line `server_ip = "raspberrypi.local"` in config.py to point to your pi.
 * You may want to install sshfs so that you can easily edit the server python and config files from your client machine.
+* To start the software, run 'python fcServer.py' in the folder where your client software is installed.
