@@ -9,8 +9,8 @@
 * Install the [python-picamera](https://picamera.readthedocs.io/en/release-1.10/install2.html) library
 * Make sure you can login to ssh. Now you can disconnect your keyboard and monitor if you wish.
 * Download the server software to your pi.
-* (After your wiring is in place) run 'sudo filmcap-test.py' to test your software and wiring setup
-* To start the server software, run `sudo filmcap.py` in the folder where you have the software installed 
+* ~~(After your wiring is in place) run 'sudo filmcap-test.py' to test your software and wiring setup.~~
+* To start the server software, run `sudo fc-server.py` in the folder where you have the software installed 
 * Once your software is reliably running the way you want it, you may want to have it start on boot. (Instructions to be added.)
 
 ##Client Setup
